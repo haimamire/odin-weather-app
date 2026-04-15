@@ -2,4 +2,9 @@
   --system-ui:
     system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  --bg: "white";
+}
+
+.weather-container {
+  background-color: var(--bg);
 }

@@ -27,9 +27,10 @@ function curateData(json) {
     {
       location: json.resolvedAddress.charAt(0).toUpperCase() + json.resolvedAddress.slice(1),
       currentCondition: json.currentConditions.conditions,
-      currentTemp: json.currentConditions.temp,
-      currentTempMin: json.days[0].tempmin,
-      currentTempMax: json.days[0].tempmax,
+      conditionKeyword: json.currentConditions.icon,
+      currentTemp: Math.round(json.currentConditions.temp),
+      currentTempMin: Math.round(json.days[0].tempmin),
+      currentTempMax: Math.round(json.days[0].tempmax),
     },
   );
   return currentConditions;
