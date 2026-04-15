@@ -4,6 +4,7 @@ import { searchWeather } from "./dataRequest";
 
 const locationForm = document.querySelector(".location-form");
 const locationInput = document.querySelector(".location-search-box");
+const unitInput = document.querySelector(".unit-selector");
 const resultsElem = document.querySelector(".weather-result");
 
 function displayData(data) {
@@ -12,6 +13,7 @@ function displayData(data) {
   for (const key in data) {
     const dataElem = Object.assign(document.createElement("div"), {
       textContent: data[key],
+      classList: key,
     });
     resultsElem.appendChild(dataElem);
   }
@@ -20,7 +22,8 @@ function displayData(data) {
 locationForm.addEventListener("submit", (e) => {
   e.preventDefault();
   const location = locationInput.value;
+  const unit = unitInput.value;
   locationInput.value = "";
 
-  searchWeather(location).then((data) => displayData(data));
+  searchWeather(location, unit).then((data) => displayData(data));
 });

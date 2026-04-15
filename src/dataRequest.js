@@ -1,20 +1,21 @@
 const API_KEY = "KX427EDYSVSZSU7WQ66APJ4KC";
 
-export async function searchWeather(location) {
+export async function searchWeather(location, unit) {
   try {
-    const weatherData = await getData(location);
+    const weatherData = await getData(location, unit);
     return curateData(weatherData);
   } catch (error) {
     console.log(error);
   }
 }
 
-async function getData(location) {
+async function getData(location, unit) {
   const response = await fetch(
-    `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?key=${API_KEY}`,
+    `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?key=${API_KEY}&unitGroup=${unit}`,
   );
   if (response.status !== 200) return new Error(response.status);
   const responseJson = await response.json();
+  console.log(responseJson);
   return responseJson;
 }
 
@@ -24,7 +25,7 @@ function curateData(json) {
   const currentConditions = Object.assign(
     {},
     {
-      address: json.resolvedAddress,
+      location: json.resolvedAddress.charAt(0).toUpperCase() + json.resolvedAddress.slice(1),
       currentCondition: json.currentConditions.conditions,
       currentTemp: json.currentConditions.temp,
       currentTempMin: json.days[0].tempmin,
