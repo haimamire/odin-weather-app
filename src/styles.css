@@ -3,8 +3,48 @@
     system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
   --bg: "white";
+  --text-color: "black";
+}
+
+body {
+  min-height: 100lvh;
+  background-color: var(--bg);
+  color: var(--text-color);
+
+  display: flex;
+  justify-content: center;
 }
 
 .weather-container {
-  background-color: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.weather-container form {
+  display: flex;
+  gap: 5px
+}
+
+.weather-result {
+  display: flex;
+  flex-direction: column;
+}
+
+.weather-result .location,
+.weather-result .currentCondition,
+.weather-result .currentTemp
+ {
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+.weather-result .currentTemp {
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+.weather-result .currentTempMin::before {
+  content: 'Min: ';
+}
+.weather-result .currentTempMax::before {
+  content: 'Max: ';
 }

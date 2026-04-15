@@ -27,22 +27,28 @@ function displayData(data) {
 function changePageStyle(condition) {
   switch (condition) {
     case "partly-cloudy-day":
-      rootElem.style.setProperty("--bg", "#80ABBF")
+      rootElem.style.setProperty("--bg", "#80ABBF");
+      rootElem.style.setProperty("--text-color", "black");
       break;
     case "rain":
-      rootElem.style.setProperty("--bg", "#667294")
+      rootElem.style.setProperty("--bg", "#667294");
+      rootElem.style.setProperty("--text-color", "white");
       break;
     case "clear-day":
-      rootElem.style.setProperty("--bg", "#8EDBED")
+      rootElem.style.setProperty("--bg", "#8EDBED");
+      rootElem.style.setProperty("--text-color", "black");
       break;
     case "clear-night":
-      rootElem.style.setProperty("--bg", "#002B3D")
+      rootElem.style.setProperty("--bg", "#002B3D");
+      rootElem.style.setProperty("--text-color", "white");
       break;
     case "partly-cloudy-night":
-      rootElem.style.setProperty("--bg", "#223138")
+      rootElem.style.setProperty("--bg", "#223138");
+      rootElem.style.setProperty("--text-color", "white");
       break;
     case "cloudy":
-      rootElem.style.setProperty("--bg", "#667294")
+      rootElem.style.setProperty("--bg", "#667294");
+      rootElem.style.setProperty("--text-color", "white");
       break;
     default:
       break;
