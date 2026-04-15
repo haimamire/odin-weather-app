@@ -6,6 +6,7 @@ export async function searchWeather(location, unit) {
     return curateData(weatherData);
   } catch (error) {
     console.log(error);
+    return { errorMsg: "No location found." };
   }
 }
 
@@ -13,19 +14,18 @@ async function getData(location, unit) {
   const response = await fetch(
     `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?key=${API_KEY}&unitGroup=${unit}`,
   );
-  if (response.status !== 200) return new Error(response.status);
+  if (response.status !== 200) throw new Error(response.status);
   const responseJson = await response.json();
-  console.log(responseJson);
   return responseJson;
 }
 
-
 function curateData(json) {
-  console.log(json);
   const currentConditions = Object.assign(
     {},
     {
-      location: json.resolvedAddress.charAt(0).toUpperCase() + json.resolvedAddress.slice(1),
+      location:
+        json.resolvedAddress.charAt(0).toUpperCase() +
+        json.resolvedAddress.slice(1),
       currentCondition: json.currentConditions.conditions,
       conditionKeyword: json.currentConditions.icon,
       currentTemp: Math.round(json.currentConditions.temp),
