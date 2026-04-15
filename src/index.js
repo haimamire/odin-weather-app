@@ -7,6 +7,7 @@ const locationForm = document.querySelector(".location-form");
 const locationInput = document.querySelector(".location-search-box");
 const unitInput = document.querySelector(".unit-selector");
 const resultsElem = document.querySelector(".weather-result");
+const dialogElem = document.querySelector("#loading-screen")
 
 function displayData(data) {
   resultsElem.replaceChildren();
@@ -61,5 +62,10 @@ locationForm.addEventListener("submit", (e) => {
   const unit = unitInput.value;
   locationInput.value = "";
 
-  searchWeather(location, unit).then((data) => displayData(data));
+  dialogElem.showModal();
+
+  searchWeather(location, unit).then((data) => {
+    displayData(data);
+    dialogElem.close();
+  });
 });

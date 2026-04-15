@@ -48,3 +48,13 @@ body {
 .weather-result .currentTempMax::before {
   content: 'Max: ';
 }
+
+#loading-screen {
+  font-size: 1.2rem;
+  font-style: italic;
+  border: 0;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.5);
+  /* color: var(--text-color); */
+  margin: auto;
+}
